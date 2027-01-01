@@ -1,0 +1,70 @@
+# FlowForge
+
+FlowForge is an AI-powered visual workflow automation platform inspired by n8n and Zapier. The planned product will let users build workflows by connecting nodes, generate workflows from natural language, run and schedule automations, and inspect execution history.
+
+The current phase provides the frontend foundation. Opening `/` displays a temporary initialization confirmation. The frontend runs locally without environment variables or service credentials.
+
+## Local setup
+
+Use Node.js 24 LTS and npm. This setup was verified with Node.js 24.14.0 and npm 11.9.0.
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open the URL Vite prints, typically http://localhost:5173.
+
+| Command from `frontend/` | Purpose |
+| --- | --- |
+| `npm ci` | Installs the exact versions recorded in `package-lock.json`. |
+| `npm run dev` | Starts Vite's dev server with Fast Refresh. |
+| `npm run lint` | Runs ESLint and fails on warnings. |
+| `npm run build` | Runs TypeScript checks and builds the static site into `dist/`. |
+| `npm run preview` | Serves the latest build locally after `npm run build`. |
+
+## Source structure
+
+| Directory under `frontend/src/` | Purpose |
+| --- | --- |
+| `components/ui` | Reusable UI primitives, starting with a shadcn Card. |
+| `components/layout` | Shared page shells and navigation. |
+| `components/workflow` | Workflow canvas, nodes, and editor controls. |
+| `pages` | Components rendered by routes. |
+| `hooks` | Reusable React hooks. |
+| `services` | API clients and integration code. |
+| `store` | Shared client state. |
+| `types` | Shared domain types. |
+| `utils` | Small reusable helpers, starting with `cn`. |
+| `assets` | Static assets imported by application code. |
+
+A `.gitkeep` preserves each directory that has yet to receive source files.
+
+## Frontend dependencies
+
+| Direct dependency | Purpose |
+| --- | --- |
+| `react`, `react-dom` | Define components and mount the React application in the browser. |
+| `react-router` | Maps browser URLs to pages, starting with the single `/` route. |
+| `lucide-react` | Supplies SVG icons, including the confirmation icon. |
+| `clsx`, `tailwind-merge` | Build conditional class strings and resolve conflicting Tailwind classes in shadcn components. |
+| `zustand` | Provides shared client state for future editor and workflow screens. |
+| `@xyflow/react` | Provides the future interactive node-and-edge editor. |
+| `motion` | Provides future interface animations and transitions. |
+| `recharts`, `react-is` | Provide future analytics charts and the matching React peer dependency required by Recharts. |
+| `vite`, `@vitejs/plugin-react` | Serve and bundle the app and enable React Fast Refresh during development. |
+| `tailwindcss`, `@tailwindcss/vite` | Compile utility classes and CSS theme tokens through Vite. |
+| `typescript` | Checks application types and the Vite configuration. |
+| `@types/react`, `@types/react-dom`, `@types/node` | Supply typings for React, React DOM, and Node APIs used by build tooling. |
+| `eslint`, `@eslint/js` | Run lint checks and supply the recommended JavaScript rules. |
+| `typescript-eslint` | Adds TypeScript parsing and recommended lint rules. |
+| `eslint-plugin-react-hooks` | Checks React Hooks usage. |
+| `eslint-plugin-react-refresh` | Checks that component exports work with Vite Fast Refresh. |
+| `globals` | Declares browser and Node globals for the files that run in each environment. |
+
+shadcn/ui components live in source. `frontend/components.json` sets component paths and theme defaults for future additions.
+
+## Planned backend
+
+The planned backend uses Node.js, Express, PostgreSQL, Prisma, Redis, BullMQ, and Socket.IO. See [LEARNING.md](LEARNING.md) for setup decisions and concepts to study before the next phase.

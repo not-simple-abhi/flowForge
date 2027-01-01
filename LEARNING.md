@@ -1,0 +1,19 @@
+# FlowForge learning notes
+
+Record the problem, the decision, and why it was made as each phase is implemented. Include tradeoffs when they affect future work.
+
+## Phase 1 · Frontend initialization
+
+- **React entry point and routing.** `index.html` supplies the root element. `src/main.tsx` mounts React in Strict Mode and sets up `BrowserRouter`. `src/App.tsx` maps `/` to the temporary page. Strict Mode runs additional development checks to surface unsafe render and effect behavior. When client-side routes expand, a production host will need to serve `index.html` for direct requests to those routes.
+- **Dev server, type checking, and production output.** Vite serves modules and refreshes edited components during development. The build runs `tsc -b` first so type errors fail the build, then Vite produces static assets. The TypeScript project references give browser code and Node-based tooling separate compiler settings. Both use strict mode. TypeScript 6 is within the supported range of the ESLint TypeScript tooling used here. [Vite guide](https://vite.dev/guide/) · [typescript-eslint compatibility](https://typescript-eslint.io/users/dependency-versions/)
+- **Import resolution.** `@/` points to `frontend/src/`. TypeScript's app configuration resolves it for type checking and editor navigation. Vite resolves it at build and runtime, and the root TypeScript config gives component tooling the same alias to discover.
+- **CSS-first Tailwind and shadcn.** The Vite plugin compiles Tailwind v4 from `src/index.css`. CSS custom properties map utility names such as `bg-card` to semantic theme values. The manual shadcn setup uses the neutral New York style, keeps the Card editable in `components/ui`, and registers the local `cn` helper. Component-specific dependencies can be added with the components that use them. [Tailwind Vite setup](https://tailwindcss.com/docs/installation/using-vite) · [shadcn component configuration](https://ui.shadcn.com/docs/components-json)
+- **Linting and reproducibility.** ESLint's flat config applies recommended JavaScript and TypeScript rules, plus React Hooks and Fast Refresh rules for application source. The lockfile records the complete dependency graph so `npm ci` can reproduce the install.
+- **Feature boundaries.** Pages compose UI primitives and feature components. Shared state, API calls, shared types, and assets each have a place to grow as the corresponding feature is built.
+
+## Before building the workflow editor
+
+1. **Components, props, state, and effects.** Learn how React renders from state, how to keep inputs controlled, and how to clean up effects that synchronize with external systems.
+2. **Local and shared state.** Keep transient UI state close to its owner. Learn how Zustand selectors let components subscribe to the shared editor state they use.
+3. **Nodes, edges, and typed node data.** In React Flow, a node has an ID, a position, and data. An edge identifies its source and target, and can identify handles on those nodes. TypeScript discriminated unions can give different node types their own typed configurations. [React Flow concepts](https://reactflow.dev/learn/concepts/building-a-flow)
+4. **Workflow definitions and runs.** A definition describes the graph and node settings. A run records a particular execution and its state. Editor coordinates describe the visual layout, while edges express dependencies the execution engine will interpret.
