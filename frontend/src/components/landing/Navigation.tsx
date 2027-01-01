@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { Menu, X, CodeXml } from 'lucide-react'
 
-export function Logo() {
+export function Logo({ href = '#top' }: { href?: string }) {
   return (
-    <a href="#top" className="brand">
+    <a href={href} className="brand">
       <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
         <path d="M2 11 11 2H32L24 10H11L2 19Z" />
         <path d="M2 22 11 13H25L18 20H12L2 30Z" opacity=".75" />

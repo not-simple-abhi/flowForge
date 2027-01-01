@@ -33,3 +33,14 @@ Start in `src/pages/LandingPage.tsx`. The page composes navigation, the workflow
 ### Practice
 
 Change the time per step, then reset during a run. Explain why an old timeout must not advance a new run. Next, drag the final node above the first one and explain why it still runs last.
+
+## Phase 3A · Account form preview
+
+Follow an input from the keyboard to the screen in `src/pages/AuthPage.tsx`.
+
+1. React passes the field value from state into the input. Its change handler copies the other fields and updates the edited field.
+2. Each render derives validation errors from the current values. The first submit reveals errors and focuses the first invalid input. Editing a field then updates the feedback immediately.
+3. The two routes reuse one component with distinct keys. Switching routes mounts a fresh form so password visibility and typed values never carry over.
+4. A valid submission starts a short local timer to preview the pending state. The effect cancels it on unmount. Success clears the fields. No API calls, authentication or persistence happen here.
+
+Try submitting mismatched passwords, then edit the first password to match the confirmation. Why does the confirmation error disappear even though you only edited the first field?
