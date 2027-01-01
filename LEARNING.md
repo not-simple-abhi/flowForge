@@ -17,3 +17,19 @@ Record the problem, the decision, and why it was made as each phase is implement
 2. **Local and shared state.** Keep transient UI state close to its owner. Learn how Zustand selectors let components subscribe to the shared editor state they use.
 3. **Nodes, edges, and typed node data.** In React Flow, a node has an ID, a position, and data. An edge identifies its source and target, and can identify handles on those nodes. TypeScript discriminated unions can give different node types their own typed configurations. [React Flow concepts](https://reactflow.dev/learn/concepts/building-a-flow)
 4. **Workflow definitions and runs.** A definition describes the graph and node settings. A run records a particular execution and its state. Editor coordinates describe the visual layout, while edges express dependencies the execution engine will interpret.
+
+## Phase 2 · Landing page and interactive inbox demo
+
+Start in `src/pages/LandingPage.tsx`. The page composes navigation, the workflow demo, and template previews. React loads the graph library in its own chunk. A Suspense fallback reserves space while that chunk downloads.
+
+### Trace one run
+
+1. In `WorkflowDemo.tsx`, selecting a sample sets the outcome. The sample determines the branch in advance so both routes are reproducible without calling a model.
+2. Clicking Run sets the index to zero. An effect schedules one 750 ms timeout per step. Changing the index or leaving the page clears the previous timer. Reset also restores the original node positions.
+3. The path is an ordered list of four IDs. Comparing each ID's position with the current index tells the node whether to wait, highlight, or show a check. The unchosen fifth node fades at the end.
+4. React Flow passes data to the custom Task component as props. Dragging changes coordinates through useNodesState. It leaves the order of the steps unchanged. A real execution engine would derive dependencies from edges and evaluate conditions against actual inputs.
+5. A ref points to the canvas. ResizeObserver scales its viewport without rewriting node coordinates. CSS grid switches to a single column on narrow screens. Reduced-motion preferences disable the entrance and moving edges.
+
+### Practice
+
+Change the time per step, then reset during a run. Explain why an old timeout must not advance a new run. Next, drag the final node above the first one and explain why it still runs last.

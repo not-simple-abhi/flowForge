@@ -2,7 +2,7 @@
 
 FlowForge is an AI-powered visual workflow automation platform inspired by n8n and Zapier. The planned product will let users build workflows by connecting nodes, generate workflows from natural language, run and schedule automations, and inspect execution history.
 
-The current phase provides the frontend foundation. Opening `/` displays a temporary initialization confirmation. The frontend runs locally without environment variables or service credentials.
+Opening `/` shows the landing page and a simulated inbox workflow. Select a sample email, run the demo, and compare the two branches. Processing is local and deterministic. No email is sent, no data is saved, and no AI service is called. Account routes are placeholders.
 
 ## Local setup
 
@@ -50,8 +50,8 @@ A `.gitkeep` preserves each directory that has yet to receive source files.
 | `lucide-react` | Supplies SVG icons, including the confirmation icon. |
 | `clsx`, `tailwind-merge` | Build conditional class strings and resolve conflicting Tailwind classes in shadcn components. |
 | `zustand` | Provides shared client state for future editor and workflow screens. |
-| `@xyflow/react` | Provides the future interactive node-and-edge editor. |
-| `motion` | Provides future interface animations and transitions. |
+| `@xyflow/react` | Renders the draggable demo graph. |
+| `motion` | Animates the landing page introduction. |
 | `recharts`, `react-is` | Provide future analytics charts and the matching React peer dependency required by Recharts. |
 | `vite`, `@vitejs/plugin-react` | Serve and bundle the app and enable React Fast Refresh during development. |
 | `tailwindcss`, `@tailwindcss/vite` | Compile utility classes and CSS theme tokens through Vite. |
