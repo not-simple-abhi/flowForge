@@ -2,7 +2,7 @@
 
 FlowForge is an AI-powered visual workflow automation platform inspired by n8n and Zapier. The planned product will let users build workflows by connecting nodes, generate workflows from natural language, run and schedule automations, and inspect execution history.
 
-Opening `/` shows the landing page and a simulated inbox workflow. Select a sample email, run the demo, and compare the two branches. Processing is local and deterministic. No email is sent, no data is saved, and no AI service is called. Account routes are placeholders.
+Opening `/` shows the landing page and a simulated inbox workflow. Select a sample email, run the demo, and compare the two branches. Processing is local and deterministic. No email is sent, no data is saved, and no AI service is called. The login and registration routes preview local form validation only. Use sample details. They do not authenticate users or persist credentials.
 
 ## Local setup
 
