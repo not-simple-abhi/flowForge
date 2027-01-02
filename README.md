@@ -80,3 +80,29 @@ Start these in separate terminals from the repository root. No credentials or da
 GET http://127.0.0.1:5050/api/health checks process liveness only. The account forms remain local previews. For alternate ports, copy the relevant .env.example to .env and restart both processes. FRONTEND_URL must match the exact browser origin. VITE_API_URL is the API origin without a trailing slash. Vite variables are public.
 
 From backend, run `npm test` for HTTP tests, or `npm run build` followed by `npm start` for compiled JavaScript.
+
+## PostgreSQL setup
+
+Use a dedicated local development database. With an existing Homebrew PostgreSQL installation on macOS, start its service and run `createdb flowforge` once. For a fresh install with Homebrew:
+
+```sh
+brew install postgresql@17
+brew services start postgresql@17
+"$(brew --prefix postgresql@17)/bin/createdb" flowforge
+```
+
+From the repository root:
+
+```sh
+cd backend
+npm ci
+cp -n .env.example .env
+npm run db:migrate
+npm run dev
+```
+
+If .env already exists, add DATABASE_URL manually. The example assumes a local PostgreSQL server on port 5432 with the current OS user. Adapt the connection URL to match your role and authentication settings. Keep real credentials in .env only.
+
+Check http://127.0.0.1:5050/api/ready for database connectivity and access to the users table. A 503 indicates that configuration, connectivity, permissions or the migration needs attention. /api/health and the footer still check only Express. The auth forms are still previews.
+
+Both dev and build regenerate Prisma Client. For integration testing, point TEST_DATABASE_URL at a separate migrated test database and run npm run test:db. This creates a temporary record inside a transaction and checks that a duplicate email rolls it back.
