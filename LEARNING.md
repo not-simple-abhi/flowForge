@@ -44,3 +44,12 @@ Follow an input from the keyboard to the screen in `src/pages/AuthPage.tsx`.
 4. A valid submission starts a short local timer to preview the pending state. The effect cancels it on unmount. Success clears the fields. No API calls, authentication or persistence happen here.
 
 Try submitting mismatched passwords, then edit the first password to match the confirmation. Why does the confirmation error disappear even though you only edited the first field?
+
+## Phase 3B.1 · Follow a health check
+
+1. ApiStatus mounts in the landing footer. The effect fetches the health endpoint and cancels stale requests on retry or unmount.
+2. server.ts reads the environment and starts a listener. app.ts builds the middleware chain independently, so tests can use an available port.
+3. Requests pass through logging, CORS and JSON parsing. The /api router maps GET /health to a controller that returns JSON. Unmatched requests receive a 404. Parsing errors skip ordinary handlers and reach the four-argument error handler.
+4. The footer shows the last check. An unreachable status can mean an offline server, wrong URL or browser CORS restriction. Compare the browser Network panel with a direct GET to diagnose it.
+
+Exercise: Stop the API and refresh the footer status. Restart the API and retry. Why does changing the attempt counter run the effect again?
