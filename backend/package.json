@@ -6,16 +6,25 @@
     "dev": "node --env-file-if-exists=.env --watch src/server.ts",
     "build": "tsc",
     "start": "node --env-file-if-exists=.env dist/server.js",
-    "test": "node --test test/*.test.ts"
+    "test": "node --test test/*.test.ts",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "test:db": "node --test test/database.integration.ts",
+    "predev": "npm run db:generate",
+    "prebuild": "npm run db:generate"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
     "express": "^5.3.0"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^24.19.5",
+    "prisma": "^7.10.1",
     "typescript": "^6.0.3"
   }
 }

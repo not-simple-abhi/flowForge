@@ -54,3 +54,32 @@ test('rejects invalid configuration', () => {
   assert.throws(() => readConfig({ PORT: '-1' }))
   assert.throws(() => readConfig({ FRONTEND_URL: 'https://example.com/path' }))
 })
+
+test('liveness is independent of missing database configuration', async () => {
+  const response = await fetch(new URL('/api/ready', url))
+  assert.equal(response.status, 503)
+  assert.equal((await fetch(url)).status, 200)
+})
+
+test('readiness follows database availability without exposing internal errors', async (t) => {
+  let available = false
+  const app = createApp(origin, async () => {
+    if (!available) throw new Error('private connection details')
+  })
+  const instance = app.listen(0, '127.0.0.1')
+  t.after(() => {
+    instance.close()
+  })
+  await once(instance, 'listening')
+  const host = instance.address()
+  assert(host && typeof host !== 'string')
+  const endpoint = 'http://127.0.0.1:' + host.port + '/api/ready'
+  const failed = await fetch(endpoint)
+  assert.equal(failed.status, 503)
+  assert.deepEqual(await failed.json(), {
+    success: false,
+    message: 'Database unavailable',
+  })
+  available = true
+  assert.equal((await fetch(endpoint)).status, 200)
+})

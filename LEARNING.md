@@ -53,3 +53,10 @@ Try submitting mismatched passwords, then edit the first password to match the c
 4. The footer shows the last check. An unreachable status can mean an offline server, wrong URL or browser CORS restriction. Compare the browser Network panel with a direct GET to diagnose it.
 
 Exercise: Stop the API and refresh the footer status. Restart the API and retry. Why does changing the attempt counter run the effect again?
+
+## Phase 3B.2 · Database readiness
+
+- PostgreSQL enforces uniqueness even if two registrations race. The email constraint compares stored strings, so registration should normalize email consistently before insertion.
+- The Prisma schema describes the User model. Generating the client creates TypeScript code. Deploying the migration actually changes PostgreSQL.
+- One Prisma client owns a small connection pool per API process. Express receives a probe function, allowing the HTTP tests to simulate failures without a database.
+- The probe requests only the first user ID. A successful query on an empty table returns null and still confirms readiness. The route never sends a user record to the browser.
