@@ -68,3 +68,15 @@ shadcn/ui components live in source. `frontend/components.json` sets component p
 ## Planned backend
 
 The planned backend uses Node.js, Express, PostgreSQL, Prisma, Redis, BullMQ, and Socket.IO. See [LEARNING.md](LEARNING.md) for setup decisions and concepts to study before the next phase.
+
+## Local API (Node 24)
+
+Start these in separate terminals from the repository root. No credentials or database are required.
+
+1. Run `cd backend`, `npm ci`, then `npm run dev`.
+2. Run `cd frontend`, `npm ci` on first setup, then `npm run dev`.
+3. Open http://localhost:5173 and check the footer. Use the refresh icon to recheck after starting or stopping the API.
+
+GET http://127.0.0.1:5050/api/health checks process liveness only. The account forms remain local previews. For alternate ports, copy the relevant .env.example to .env and restart both processes. FRONTEND_URL must match the exact browser origin. VITE_API_URL is the API origin without a trailing slash. Vite variables are public.
+
+From backend, run `npm test` for HTTP tests, or `npm run build` followed by `npm start` for compiled JavaScript.

@@ -1,3 +1,4 @@
+import ApiStatus from '@/components/landing/ApiStatus'
 import { Link } from 'react-router'
 import { ArrowRight, Play, Workflow, Sparkles, GitFork, History, Timer, Activity } from 'lucide-react'
 import { motion, useReducedMotion } from 'motion/react'
@@ -135,6 +136,7 @@ export default function LandingPage() {
       <footer className="wrap flex flex-wrap items-center gap-6 py-9 text-sm">
         <Logo />
         <span className="mr-auto">© {new Date().getFullYear()} FlowForge</span>
+        <ApiStatus />
         <a href="#demo">Demo</a>
         <a href="#templates">Templates</a>
         <a href="https://github.com/not-simple-abhi/flowForge">GitHub ↗</a>
